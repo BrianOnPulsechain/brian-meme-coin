@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Brian Meme Coin</title>
+  <meta name="description" content="Come buy this meme coin. Fun, bold, and extremely not financial advice."/>
+  <style>
+    :root{
+      --text:#ffffff; --btn:#ff4747; --btn-hover:#e03e3e;
+      --shadow: rgba(0,0,0,.35);
+      --safe-pad: clamp(12px, 3vw, 28px);
+      --radius: 16px;
+
+      /* Forest palette */
+      --sky1:#bfe3ff; --sky2:#86c5ff; --sky3:#5aa7ff;
+      --tree1:#0d3b2e;  /* far */
+      --tree2:#104233;  /* mid */
+      --tree3:#144c3b;  /* near */
+      --ground:#2c6b4f;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      color:var(--text);
+      background: linear-gradient(180deg, var(--sky1) 0%, var(--sky2) 40%, var(--sky3) 100%);
+      overflow-x:hidden;
+      position: relative;
+    }
+
+    /* ===== Parallax layers (fixed, pointer-events:none) ===== */
+    .parallax-layer{
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      will-change: transform;
+      transform: translateZ(0);
+    }
+    .layer-far{
+      background:
+        radial-gradient(70% 40% at 50% 0%, rgba(168,224,99,.22) 0%, transparent 70%),
+        url("data:image/svg+xml;utf8,\
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 400' preserveAspectRatio='none'>\
+<g fill='%230d3b2e' opacity='0.55'>\
+<path d='M0 360 L50 260 L100 360 Z'/>\
+<path d='M80 360 L130 250 L180 360 Z'/>\
+<path d='M160 360 L210 260 L260 360 Z'/>\
+<path d='M240 360 L290 240 L340 360 Z'/>\
+<path d='M320 360 L370 255 L420 360 Z'/>\
+<path d='M400 360 L450 245 L500 360 Z'/>\
+<path d='M480 360 L530 250 L580 360 Z'/>\
+<path d='M560 360 L610 235 L660 360 Z'/>\
+<path d='M640 360 L690 255 L740 360 Z'/>\
+<path d='M720 360 L770 240 L820 360 Z'/>\
+<path d='M800 360 L850 260 L900 360 Z'/>\
+<path d='M880 360 L930 250 L980 360 Z'/>\
+<path d='M960 360 L1010 235 L1060 360 Z'/>\
+<path d='M1040 360 L1090 250 L1140 360 Z'/>\
+<rect width='1200' height='40' y='360' fill='%230d3b2e'/></g></svg>") bottom/1200px 55vh repeat-x;
+      z-index: -3;
+    }
+    .layer-mid{
+      background:
+        url("data:image/svg+xml;utf8,\
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 400' preserveAspectRatio='none'>\
+<g fill='%23104233' opacity='0.85'>\
+<path d='M0 340 L45 220 L90 340 Z'/>\
+<path d='M70 340 L120 210 L170 340 Z'/>\
+<path d='M150 340 L200 230 L250 340 Z'/>\
+<path d='M230 340 L280 210 L330 340 Z'/>\
+<path d='M310 340 L360 220 L410 340 Z'/>\
+<path d='M390 340 L440 205 L490 340 Z'/>\
+<path d='M470 340 L520 220 L570 340 Z'/>\
+<path d='M550 340 L600 205 L650 340 Z'/>\
+<path d='M630 340 L680 230 L730 340 Z'/>\
+<path d='M710 340 L760 215 L810 340 Z'/>\
+<path d='M790 340 L840 230 L890 340 Z'/>\
+<path d='M870 340 L920 215 L970 340 Z'/>\
+<path d='M950 340 L1000 220 L1050 340 Z'/>\
+<path d='M1030 340 L1080 205 L1130 340 Z'/>\
+<rect width='1200' height='60' y='340' fill='%232c6b4f'/></g></svg>") bottom/1200px 48vh repeat-x;
+      z-index: -2;
+      box-shadow: inset 0 40px 120px rgba(0,0,0,.22);
+    }
+    .layer-near{
+      background:
+        url("data:image/svg+xml;utf8,\
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 420' preserveAspectRatio='none'>\
+<g fill='%23144c3b' opacity='1'>\
+<path d='M-20 360 Q60 320 120 360 T260 360 T400 360 T540 360 T680 360 T820 360 T960 360 T1100 360 T1240 360 L1240 420 L-20 420 Z'/></g></svg>") bottom/1200px 48vh repeat-x;
+      z-index: -1;
+      filter: drop-shadow(0 -6px 24px rgba(0,0,0,.25));
+    }
+
+    .logo-wrap{
+      position: fixed; top: 10px; left: 10px; z-index: 10;
+      backdrop-filter: blur(6px);
+      background: rgba(0,0,0,.18);
+      padding: 6px 10px; border-radius: 999px;
+      box-shadow: 0 4px 12px var(--shadow);
+    }
+    .logo{ height: 28px; width: auto; display:block; }
+
+    .hero{
+      width:100%; max-width: 1200px; margin: 0 auto;
+      padding: calc(60px + var(--safe-pad)) var(--safe-pad) var(--safe-pad);
+      text-align:center;
+      color:#fff;
+      text-shadow: 0 3px 12px rgba(0,0,0,.45);
+      position: relative;
+      z-index: 1;
+    }
+    h1{
+      margin: 0 0 12px;
+      font-size: clamp(28px, 6vw, 56px);
+      line-height:1.05; letter-spacing:.2px;
+    }
+    .tag{ opacity:.95; margin-bottom: 18px; font-size: clamp(14px, 2.6vw, 18px); }
+
+    .banner-wrap{
+      position:relative; width:100%; aspect-ratio: 3 / 1; max-height: 500px;
+      border-radius: var(--radius); overflow:hidden;
+      box-shadow: 0 12px 28px rgba(0,0,0,.45);
+      background: rgba(0,0,0,.12);
+      margin: 18px auto 20px;
+      outline: 2px solid rgba(255,255,255,.14);
+      outline-offset: -2px;
+    }
+    .banner{
+      width:100%; height:100%; object-fit: cover; object-position: center; display:block;
+      filter: saturate(1.05) contrast(1.05);
+    }
+
+    .cta{
+      display:inline-block; margin-top: 8px; padding: 14px 26px;
+      font-size: clamp(16px, 2.6vw, 20px); font-weight: 700;
+      color:#fff; background: var(--btn); border-radius: 999px;
+      text-decoration:none; box-shadow: 0 8px 20px var(--shadow);
+      transition: transform .15s ease, background .2s ease;
+      animation: pulse 1.6s infinite;
+    }
+    .cta:hover{ background: var(--btn-hover); transform: translateY(-1px) scale(1.02); }
+    .cta:active{ transform: translateY(0) scale(.99); }
+    @keyframes pulse{
+      0%{ box-shadow: 0 0 0 0 rgba(255,71,71,.55) }
+      70%{ box-shadow: 0 0 0 18px rgba(255,71,71,0) }
+      100%{ box-shadow: 0 0 0 0 rgba(255,71,71,0) }
+    }
+
+    footer{
+      text-align:center; opacity:.9; font-size: 12px;
+      padding: 24px var(--safe-pad) 36px;
+      text-shadow: 0 2px 8px rgba(0,0,0,.45);
+      position: relative; z-index: 1;
+    }
+
+    @media (max-width: 520px){
+      .logo-wrap{ top:8px; left:8px; padding:5px 9px }
+      .logo{ height:24px }
+      .hero{ padding-top: calc(54px + var(--safe-pad)) }
+      .banner-wrap{ aspect-ratio: 16/9; max-height: 320px }
+    }
+
+    /* ===== Cursor-following mini dog head ===== */
+    .dog-follower{
+      position: fixed; left: 0; top: 0;
+      width: 46px; height: 46px; pointer-events: none;
+      z-index: 20; transform: translate(-50%, -50%);
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,.35));
+      will-change: transform; transition: transform .08s linear;
+    }
+    @media (prefers-reduced-motion: reduce){
+      .dog-follower{ display:none; }
+    }
+
+    /* Wink + martini */
+    .eye{ transform-origin: center; transition: transform .15s ease; }
+    .eye.closed{ transform: scaleY(0.15); }
+    @keyframes sip {
+      0%   { transform: translate(18px, 6px) rotate(0deg) scale(0.8); opacity: 0; }
+      10%  { opacity: 1; }
+      50%  { transform: translate(6px, -6px) rotate(-25deg) scale(1); opacity: 1; }
+      85%  { opacity: 1; }
+      100% { transform: translate(0px, -14px) rotate(-35deg) scale(0.9); opacity: 0; }
+    }
+    .martini{ transform-origin: 70px 62px; opacity: 0; }
+    .martini.play{ animation: sip 1.4s ease-in-out forwards; }
+  </style>
+</head>
+<body>
+
+  <!-- Parallax layers -->
+  <div class="parallax-layer layer-far"  data-speed="0.08"></div>
+  <div class="parallax-layer layer-mid"  data-speed="0.14"></div>
+  <div class="parallax-layer layer-near" data-speed="0.22"></div>
+
+  <div class="logo-wrap">
+    <img class="logo" src="pump.tires_logo.png" alt="pump.tires" />
+  </div>
+
+  <main class="hero">
+    <h1>Come Buy This Meme Coin 🚀🐶</h1>
+    <p class="tag">Fun. Silly. Probably a terrible idea. Definitely not financial advice.</p>
+
+    <div class="banner-wrap">
+      <img class="banner" src="Brian_Twitter_banner_crisp.png" alt="Brian meme coin banner"/>
+    </div>
+
+    <a
+      class="cta"
+      href="https://pump.tires/token/0x42218E474cB63D35267E31fb15fb030A3c594d7D"
+      target="_blank" rel="noopener noreferrer"
+    >BUY NOW</a>
+  </main>
+
+  <footer>
+    © 2025 Brian Meme Coin — DYOR. Not affiliated with any show or network. Not financial advice.
+  </footer>
+
+  <!-- Tiny Brian-inspired dog head (inline SVG) -->
+  <svg class="dog-follower" viewBox="0 0 100 100" aria-hidden="true">
+    <circle cx="50" cy="50" r="34" fill="#ffffff" stroke="#e6e6e6" stroke-width="2"/>
+    <ellipse cx="62" cy="60" rx="18" ry="14" fill="#ffffff" stroke="#dcdcdc" stroke-width="2"/>
+    <circle cx="70" cy="62" r="6" fill="#1a1a1a"/>
+    <g id="eyeGroup" class="eye">
+      <circle cx="44" cy="45" r="8" fill="#ffffff" stroke="#dcdcdc" stroke-width="2"/>
+      <circle cx="45.5" cy="46" r="4" fill="#1a1a1a"/>
+    </g>
+    <rect x="26" y="72" width="48" height="10" rx="5" fill="#e1262c"/>
+    <circle cx="50" cy="86" r="6.5" fill="#f5c542" stroke="#e0a81c" stroke-width="2"/>
+    <g id="martini" class="martini">
+      <rect x="70" y="74" width="3" height="12" rx="1.5" fill="#cfd8dc" />
+      <ellipse cx="71.5" cy="88.5" rx="8" ry="2.8" fill="#b0bec5" opacity=".6"/>
+      <path d="M62 62 L81 62 L71.5 74 Z" fill="rgba(255,255,255,.65)" stroke="#cfd8dc" stroke-width="1.5"/>
+      <path d="M64 63.2 L79 63.2 L71.5 72.6 Z" fill="#a5d6a7" opacity=".75"/>
+      <line x1="65" y1="63" x2="78" y2="66" stroke="#8d6e63" stroke-width="1.8" />
+      <circle cx="73" cy="64.8" r="3.2" fill="#7cb342" stroke="#558b2f" stroke-width="1"/>
+      <circle cx="74" cy="64.8" r="1.2" fill="#b71c1c"/>
+    </g>
+  </svg>
+
+  <script>
+    (function(){
+      const follower = document.querySelector('.dog-follower');
+      const eye = document.getElementById('eyeGroup');
+      const martini = document.getElementById('martini');
+      const layers = Array.from(document.querySelectorAll('.parallax-layer'));
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* -------- Cursor follow -------- */
+      if (follower && !reduced){
+        let targetX = innerWidth/2, targetY = innerHeight/2;
+        let x = targetX, y = targetY;
+        const ease = 0.18;
+
+        function onMove(e){
+          const p = e.touches ? e.touches[0] : e;
+          targetX = p.clientX; targetY = p.clientY;
+        }
+        function loop(){
+          x += (targetX - x) * ease;
+          y += (targetY - y) * ease;
+          follower.style.transform = `translate(${x}px, ${y}px)`;
+          requestAnimationFrame(loop);
+        }
+        addEventListener('mousemove', onMove, {passive:true});
+        addEventListener('touchmove', onMove, {passive:true});
+        requestAnimationFrame(loop);
+      } else if (follower && reduced){
+        follower.style.display = 'none';
+      }
+
+      /* -------- Wink & Martini -------- */
+      const rand = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+
+      function scheduleWink(){
+        if(reduced) return;
+        setTimeout(()=>{
+          eye.classList.add('closed');
+          setTimeout(()=>{
+            eye.classList.remove('closed');
+            scheduleWink();
+          }, 220);
+        }, rand(6000, 10000));
+      }
+      function scheduleSip(){
+        if(reduced) return;
+        setTimeout(()=>{
+          martini.classList.add('play');
+          setTimeout(()=>{
+            martini.classList.remove('play');
+            scheduleSip();
+          }, 1500);
+        }, rand(12000, 18000));
+      }
+      scheduleWink();
+      scheduleSip();
+
+      /* -------- Gentle Parallax -------- */
+      let lastY = window.scrollY;
+      function parallaxTick(){
+        if(reduced) return; // respect reduced motion
+        const y = window.scrollY;
+        // move each layer at its own rate
+        layers.forEach(el=>{
+          const speed = parseFloat(el.dataset.speed || '0.1');
+          el.style.transform = `translateY(${y * speed * -1}px)`; // slight upward counter-move
+        });
+        lastY = y;
+        requestAnimationFrame(parallaxTick);
+      }
+      requestAnimationFrame(parallaxTick);
+    })();
+  </script>
+</body>
+</html>
