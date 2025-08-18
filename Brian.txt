@@ -1,0 +1,93 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>$BRIAN | Loyal. Deranged. Unforkable.</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Courier New', monospace;
+      background: linear-gradient(135deg, #0f0f0f, #1a1a1a);
+      color: #f0f0f0;
+      overflow-x: hidden;
+    }
+    header {
+      text-align: center;
+      padding: 2rem;
+      background: radial-gradient(circle, #ff00cc, #333);
+    }
+    header h1 {
+      font-size: 3rem;
+      animation: glitch 1s infinite;
+    }
+    @keyframes glitch {
+      0% { text-shadow: 2px 2px #ff00cc; }
+      50% { text-shadow: -2px -2px #00ffff; }
+      100% { text-shadow: 2px -2px #ff00cc; }
+    }
+    .tagline {
+      font-size: 1.5rem;
+      margin-top: 0.5rem;
+      color: #ccc;
+    }
+    .intro {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 1rem;
+      background: #222;
+      border-left: 5px solid #ff00cc;
+    }
+    .mascot-carousel {
+      display: flex;
+      overflow-x: auto;
+      gap: 1rem;
+      padding: 1rem;
+    }
+    .mascot {
+      flex: 0 0 auto;
+      width: 200px;
+      height: 200px;
+      background: #444;
+      border-radius: 10px;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.3s;
+    }
+    .mascot:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 10px #ff00cc;
+    }
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.9rem;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>$BRIAN</h1>
+    <div class="tagline">Loyal. Deranged. Unforkable.</div>
+  </header>
+
+  <section class="intro">
+    <p>Welcome to the Brianverse—a realm where loyalty is cosmic, mascots are sentient, and forks are treason. $BRIAN is more than a token. It’s a movement. A cult. A zoo. A glitch in the matrix.</p>
+    <p>BRIAH tried to fork us. We laughed. We rallied. We memed harder. Now, the PulseChain Zoo roars with surreal mascots and Brian Believers. Join us. Or be forgotten.</p>
+  </section>
+
+  <section class="mascot-carousel">
+    <div class="mascot" style="background-image: url('astronaut-brian.png');"></div>
+    <div class="mascot" style="background-image: url('zookeeper-brian.png');"></div>
+    <div class="mascot" style="background-image: url('cult-leader-brian.png');"></div>
+    <div class="mascot" style="background-image: url('briah-villain.png');"></div>
+  </section>
+
+  <footer>
+    © 2025 Temple of BRIAN. All memes reserved. Powered by loyalty and chaos.
+  </footer>
+</body>
+</html>
